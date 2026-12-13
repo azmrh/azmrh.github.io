@@ -41,7 +41,7 @@
     <h2>Bimanual Mobile Manipulation of Large Deformable Objects</h2>
     <p class="meta">M.Sc. research, University of Dhaka, 2026&ndash;present. Supervisor: Dr. Shamim Ahmed Deowan.</p>
     <p>Most cloth-folding robots work on towels and shirts that fit inside the reach of one fixed dual-arm platform. A bedsheet is about two metres on each side, so folding it needs two partners who walk. This project uses two independently mobile manipulators that coordinate to unfold and fold a bedsheet-scale cloth.</p>
-    <p>I am building the pipeline in simulation first, with ROS 2, Gazebo, MoveIt 2 and MuJoCo for cloth dynamics, before sim-to-real transfer on hardware.</p>
+    <p>I am building the pipeline in simulation first, with MuJoCo for cloth dynamics, before ROS 2/Gazebo integration and sim-to-real transfer on hardware. The initial 42-step MuJoCo simulation stage (<a href="projects.html#cartfold">CartFold</a>) is complete on a 1 m &times; 1 m cloth, including prioritised space-time A*, dual-robot synchronised folding, closed-loop ACT imitation learning (19/20 on unseen randomised worlds), and SB3 PPO/SAC cart docking (100/100).</p>
   </section>
 </main>
 <footer class="contact"><h2>Contact Me</h2><div class="icons">
