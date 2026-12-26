@@ -110,6 +110,11 @@ main { padding-bottom: 2.5rem; }
 .figs img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
 .figs figcaption { color: #555; font-size: 0.88rem; margin-top: 0.35rem; }
 
+.results { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+.results caption { text-align: left; color: #555; font-size: 0.88rem; margin-bottom: 0.35rem; }
+.results th, .results td { border-bottom: 1px solid #ddd; padding: 0.35rem 0.4rem; text-align: center; }
+.results tbody th { text-align: left; font-weight: 400; }
+
 .pdf-frame { width: 100%; height: 80vh; border: 1px solid #ccc; margin-top: 1rem; }
 
 /* footer */

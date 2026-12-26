@@ -41,6 +41,33 @@
       </div>
       <p>This is a simulation-first milestone with deliberate simplifications: the fold uses a holonomic cart (the four-wheel skid-steer variant showed ~40% wheel slip in Step 33 and is not yet integrated into the fold), corners are held with a switchable connect constraint because pure friction pinching from the floor failed 0/90 times in Step 34, the low-dim ACT policy reads privileged corner coordinates from the simulator, and the moving jaw can flick corner B by ~5 cm during release. Next come image-based ACT and Diffusion Policy on multi-modal human demonstrations, a surface-assisted hardware gripper on a real SO-101 behind <code>ArmInterface</code>, and scaling up to bedsheet-size cloth.</p>
     </div>
+    <div class="card" id="magarms">
+      <h3>Arm-Held Magnets Guiding a Magnetic Roller to Deliver Cargo (magarms)</h3>
+      <p class="meta">Ongoing, 2026. First module in simulation; hardware not started. MuJoCo, CasADi, Magpylib, OpenCV, Gymnasium, Stable-Baselines3 (SAC), Python.</p>
+      <p>A simulated UR5e arm turns a permanent magnet under a clear tank floor. The rotating field rolls a 6 mm magnetic ball, which pushes a cargo bead along a 20 mm channel with a bend and a branch to a target, through viscous liquid that can flow. An overhead camera closes the loop. The wider aim is one method, a model-based controller plus a learned residual, for this roller and later for a soft magnetic tentacle steered by two arms.</p>
+      <p>I built the full pipeline step by step: a point-dipole force and torque model checked against Magpylib, magnetic and liquid forces in MuJoCo, inverse kinematics and speed limits for the arm, camera tracking with a Kalman filter, a path planner, a controller model fitted from simulated data, PID and model predictive controllers, a push state machine, and reinforcement learning with and without the MPC underneath.</p>
+      <table class="results">
+        <caption>Successful runs on 20 randomized simulated worlds (liquid, friction, magnet strength, mount error, camera delay)</caption>
+        <thead><tr><th>Task</th><th>PID</th><th>MPC</th><th>RL only (SAC)</th><th>MPC + residual RL</th></tr></thead>
+        <tbody>
+          <tr><th>Drive to a point</th><td>14/20</td><td>18/20</td><td>20/20</td><td>not run</td></tr>
+          <tr><th>Follow a path</th><td>10/20</td><td>17/20</td><td>not run</td><td>not run</td></tr>
+          <tr><th>Push cargo to target</th><td>0/20</td><td>4/20</td><td>0/20</td><td>3/20</td></tr>
+          <tr><th>Push cargo in flow</th><td>2/20</td><td>5/19</td><td>not run</td><td>7/20</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Model-based control helps:</strong> MPC succeeds more often than PID in all four tasks, partly because only the MPC also shifts the magnet position.</li>
+        <li><strong>Pushing is the open problem:</strong> No controller is reliable at it yet. An error in the magnet mounting position is the main cause: with that error set to zero, the push MPC succeeded in 9 of 10 flow runs and the PID in none.</li>
+        <li><strong>Learning, reported as measured:</strong> SAC alone solved the point task but did not learn to push in 200,000 training steps. The residual policy's 7/20 against 5/19 is too small a gap to count as a gain; a random correction of the same size reached 6 successes.</li>
+      </ul>
+      <div class="figs">
+        <figure class="center" style="max-width: 640px"><img src="assets/magarms/push.gif" alt="Top view of the channel: the blue magnetic roller pushes the yellow cargo around the bend and up toward the green target" width="640" height="290" loading="lazy"><figcaption>Push with the MPC in the nominal world, 3&times; speed: the roller (blue) takes the cargo (yellow) around the bend into the target zone (green).</figcaption></figure>
+        <figure class="center" style="max-width: 640px"><img src="assets/magarms/mpc_follow.gif" alt="Top view of the roller following the planned magenta path around the channel bend" width="640" height="290" loading="lazy"><figcaption>MPC path following, 2&times; speed: planned path in magenta, measured roller track in white.</figcaption></figure>
+        <figure class="center" style="max-width: 640px"><img src="assets/magarms/arm_scene.png" alt="Simulated UR5e arm holding a magnet on a long tool under a raised clear tank" width="640" height="480" loading="lazy"><figcaption>The simulated setup: a UR5e holds the turning magnet on a non-magnetic tool below the tank.</figcaption></figure>
+      </div>
+      <p>All numbers come from simulation, with one training seed for each policy. This is a feasibility study in a phantom and makes no clinical claims. Next come a final table on unseen worlds, the hardware stage, and the two-arm tentacle module.</p>
+    </div>
     <div class="card" id="magscrew">
       <h3>Magnetically Driven Screw Capsule in a Colon Phantom</h3>
       <p class="meta">Ongoing, 2026. Simulation stage complete; hardware stage next. ROS 2 Jazzy, Python, Magpylib, URDF, RViz2, pytest.</p>
